@@ -65,7 +65,7 @@ svg { display: block; flex: none; }
 .app {
   max-width: 620px;
   margin: 0 auto;
-  padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+  padding: 18px 16px calc(150px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -516,7 +516,8 @@ svg { display: block; flex: none; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  /* sits above the "Powered by Netlify" badge in the bottom-right corner */
+  bottom: calc(72px + env(safe-area-inset-bottom));
   width: calc(100% - 32px);
   max-width: 588px;
   transform: translateX(-50%);
