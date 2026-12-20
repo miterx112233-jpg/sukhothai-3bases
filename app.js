@@ -171,8 +171,8 @@
 
     startBtns.forEach(function (btn, i) { btn.setAttribute('aria-pressed', String(i === state.start)); });
     startNote.textContent = state.start == null
-      ? 'ถามพี่ ๆ ได้ว่ากลุ่มเราเริ่มที่ฐานไหน'
-      : 'ลำดับการเดินของกลุ่มเรา: ฐาน ' + seq;
+      ? 'ถามพี่ ๆ ได้ว่าเราเริ่มที่ฐานไหน'
+      : 'ลำดับการเดินของเรา: ฐาน ' + seq;
 
     teamRoute.innerHTML = 'เริ่มที่ฐาน ' + (o[0] + 1) + ' · <span class="nw">เดิน ' + seq + '</span>';
     routeBtn.href = routeUrl(o);
@@ -404,7 +404,7 @@
       return;
     }
     if (state.start == null) {
-      setupError.textContent = 'เลือกฐานที่กลุ่มเราเริ่มก่อนนะ';
+      setupError.textContent = 'เลือกฐานที่เราเริ่มก่อนนะ';
       startBtns[0].focus();
       return;
     }
