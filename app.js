@@ -435,7 +435,7 @@
         '<a class="btn btn-blue" href="' + navUrl(b) + '" target="_blank" rel="noopener">' + icon('i-nav', 24) +
           '<span>นำทางไปฐานนี้<span class="vh"> (เปิด Google Maps ในแท็บใหม่)</span></span></a>' +
         '<a class="btn btn-outline" href="' + placeUrl(b) + '" target="_blank" rel="noopener">' + icon('i-map', 24) +
-          '<span>ดูฐานนี้ใน Google Maps<span class="vh"> (เปิดในแท็บใหม่)</span></span></a>' +
+          '<span>รายละเอียดสถานที่<span class="vh"> (เปิด Google Maps ในแท็บใหม่)</span></span></a>' +
       '</div>';
   }
 
