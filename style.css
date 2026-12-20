@@ -271,6 +271,99 @@ svg { display: block; flex: none; }
   transition: transform .15s ease;
 }
 .pin:active .pin-dot { transform: scale(.92); }
+/* ---------- Live map (Leaflet) ---------- */
+.live-map {
+  height: min(58vh, 460px);
+  min-height: 300px;
+  border-radius: var(--r-md);
+  border: 2px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;               /* keep Leaflet's z-indexes inside the card */
+  background: light-dark(#E8F1EC, #1E2A26);
+  font-family: var(--font-body);
+}
+.live-map[hidden], .map[hidden] { display: none; }
+.live-map .leaflet-control-attribution { font-size: 10px; }
+.live-map .leaflet-bar { border: 0; border-radius: 14px; box-shadow: 0 3px 0 rgba(61, 44, 78, .25); overflow: hidden; }
+.live-map .leaflet-bar a,
+.live-map .leaflet-bar button {
+  width: 44px; height: 44px; line-height: 44px;
+  display: grid; place-items: center;
+  padding: 0; border: 0;
+  background: #fff; color: #3D2C4E;
+  font: 700 1.3rem/44px var(--font-head);
+  cursor: pointer;
+}
+.live-map .leaflet-bar a + a,
+.live-map .leaflet-bar button + button { border-top: 1px solid #EADFEA; }
+.live-map .leaflet-bar a:focus-visible,
+.live-map .leaflet-bar button:focus-visible { outline: 3px solid #2F6FE0; outline-offset: -3px; border-radius: 0; }
+
+/* map / satellite switch */
+.layer-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(61, 44, 78, .25);
+}
+.layer-switch button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #3D2C4E;
+  font: 700 .92rem var(--font-head);
+  cursor: pointer;
+}
+.layer-switch button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.layer-switch button:focus-visible { outline: 3px solid #2F6FE0; outline-offset: 1px; border-radius: 999px; }
+
+/* base pins on the live map */
+.lpin { background: none; border: 0; }
+.lpin .pin-dot { width: 40px; height: 40px; margin: 4px; }
+.lpin:focus-visible { outline: none; }
+.lpin:focus-visible .pin-dot { outline: 3px solid #2F6FE0; outline-offset: 3px; }
+.pin-label.leaflet-tooltip {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #3D2C4E;
+  font: 700 .8rem/1.4 var(--font-head);
+  box-shadow: 0 2px 0 rgba(61, 44, 78, .25);
+}
+.pin-label.leaflet-tooltip::before { display: none; }
+
+/* map tools under the map */
+.map-tools { display: flex; gap: 10px; margin-top: 12px; }
+.tool-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 10px;
+  border: 2.5px solid var(--blue);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 700 .95rem/1.2 var(--font-head);
+  white-space: nowrap;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.tool-btn svg { color: var(--blue); }
+.tool-btn:active { transform: scale(.97); }
+.tool-btn:focus-visible { border-radius: 999px; }
+.tool-btn[hidden] { display: none; }
+.tool-btn[aria-busy="true"] svg { animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.map-status { margin-top: 8px; text-align: center; font-weight: 600; }
+.map-status:empty { display: none; }
+
 .nw { white-space: nowrap; }
 .map-hint {
   margin-top: 10px;
@@ -357,6 +450,14 @@ svg { display: block; flex: none; }
 .btn:active { transform: translateY(4px); }
 .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 5px 0 light-dark(#2F64C4, #1C3E80); }
 .btn-blue:active { box-shadow: 0 1px 0 light-dark(#2F64C4, #1C3E80); }
+.btn-outline {
+  background: var(--card);
+  color: var(--ink);
+  border: 2.5px solid var(--blue);
+  box-shadow: 0 5px 0 var(--shadow);
+}
+.btn-outline svg { color: var(--blue); }
+.btn-outline:active { box-shadow: 0 1px 0 var(--shadow); }
 .btn-pink { background: var(--pink); color: var(--on-color); box-shadow: 0 5px 0 light-dark(#D9547E, #8C2E4C); }
 .btn-pink:active { box-shadow: 0 1px 0 light-dark(#D9547E, #8C2E4C); }
 .route-btn { margin-top: 2px; }

@@ -7,10 +7,13 @@
 <meta name="theme-color" content="#FFF1F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1726" media="(prefers-color-scheme: dark)">
 <title>ตามล่า 3 ฐาน! · อุทยานประวัติศาสตร์สุโขทัย</title>
-<meta name="claude:search" content="A cute pastel mobile web app for a kids' three-station walking activity at Sukhothai Historical Park. A welcome screen asks for a nickname and which station the group starts at; then players see the three stations in their group's walking order on a park map and as cards, and open a station to see its game name and get walking directions. Like a scavenger hunt or field-trip passport with Google Maps walking directions.">
+<meta name="claude:search" content="A cute pastel mobile web app for a kids' three-station walking activity at Sukhothai Historical Park. A welcome screen asks for a nickname and which station the group starts at; then players see the three stations in their group's walking order on a live, zoomable park map (street or satellite view, with their own GPS location and the walking path) and as cards, and open a station to see its game name and get walking directions. Like a scavenger hunt or field-trip passport with Google Maps walking directions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+      integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,6 +54,19 @@
     <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 21V4"/>
       <path d="M5 4.5c4-2 7 2 11 0 1-.5 2-.6 3-.5v9c-1-.1-2 0-3 .5-4 2-7-2-11 0"/>
+    </symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <circle cx="12" cy="12" r="6.5"/>
+      <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/>
+      <path d="M9 4v13.5M15 6.5V20"/>
+    </symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+      <circle cx="12" cy="12" r="2.2"/>
     </symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>
@@ -137,10 +153,24 @@
 
   <!-- Map -->
   <section class="card map-card" aria-label="แผนที่ 3 ฐาน">
+    <!-- Live map (Leaflet + OpenStreetMap) -->
+    <div class="live-map" id="liveMap" hidden></div>
+    <!-- Picture map: shown if the live map can't load -->
     <div class="map" id="map">
       <img src="map.png" width="1095" height="821"
            alt="แผนที่อุทยานประวัติศาสตร์สุโขทัย เส้นสีฟ้าคือทางเดินจากฐาน 1 อนุสาวรีย์พ่อขุนรามคำแหง ลงไปฐาน 2 วัดมหาธาตุ แล้วไปฐาน 3 วัดสระศรี">
     </div>
+    <div class="map-tools">
+      <button type="button" class="tool-btn" id="locateBtn" hidden>
+        <svg width="22" height="22" aria-hidden="true"><use href="#i-locate"/></svg>
+        ฉันอยู่ไหน
+      </button>
+      <a class="tool-btn" id="gmapsBtn" target="_blank" rel="noopener">
+        <svg width="22" height="22" aria-hidden="true"><use href="#i-map"/></svg>
+        <span>Google Maps<span class="vh"> เปิดเส้นทางเดินของกลุ่มเรา (เปิดในแท็บใหม่)</span></span>
+      </a>
+    </div>
+    <p class="map-status" id="mapStatus" aria-live="polite"></p>
     <p class="map-hint"><span class="nw">แตะเลขฐานบนแผนที่เพื่อดูเกม</span> · <span class="nw">เส้นฟ้า = ทางเดิน</span></p>
   </section>
 
@@ -174,6 +204,10 @@
 </dialog>
 
 
+<!-- Map library; if it fails to load, the app falls back to the picture map -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+        integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="app.js"></script>
 </body>
 </html>
