@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFF1F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1726" media="(prefers-color-scheme: dark)">
 <title>ตามล่า 3 ฐาน! · อุทยานประวัติศาสตร์สุโขทัย</title>
-<meta name="claude:search" content="A cute pastel mobile web app for a kids' three-station walking activity at Sukhothai Historical Park. A welcome screen asks for a nickname and which station the group starts at; then players tap numbered pins on a park map, open a station to see its game name and get walking directions, mark stations as passed and get confetti when all three are done. Like a scavenger hunt or field-trip passport with Google Maps walking directions.">
+<meta name="claude:search" content="A cute pastel mobile web app for a kids' three-station walking activity at Sukhothai Historical Park. A welcome screen asks for a nickname and which station the group starts at; then players see the three stations in their group's walking order on a park map and as cards, and open a station to see its game name and get walking directions. Like a scavenger hunt or field-trip passport with Google Maps walking directions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,9 +32,6 @@
       <path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/>
       <path d="M12 17.6h.01"/>
     </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 12.5l4.5 4.5L19 7.5"/>
-    </symbol>
     <symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/>
       <circle cx="12" cy="10" r="2.4"/>
@@ -58,9 +55,6 @@
     <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>
       <path d="M13.5 6.5l4 4"/>
-    </symbol>
-    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
     </symbol>
   </defs>
 </svg>
@@ -150,23 +144,15 @@
     <p class="map-hint"><span class="nw">แตะเลขฐานบนแผนที่เพื่อดูเกม</span> · <span class="nw">เส้นฟ้า = ทางเดิน</span></p>
   </section>
 
-  <!-- 4. Base cards -->
+  <!-- Base cards -->
   <section aria-labelledby="basesTitle" style="display:flex;flex-direction:column;gap:12px">
     <div class="section-head">
       <h2 id="basesTitle">ภารกิจ 3 ฐาน</h2>
-      <span class="progress" id="progress">ผ่านแล้ว 0/3</span>
     </div>
     <ol class="bases" id="bases"></ol>
   </section>
 
-  <!-- 5. Celebration -->
-  <section class="card celebrate" id="celebrate" hidden>
-    <div class="trophy"><svg width="34" height="34" aria-hidden="true"><use href="#i-star"/></svg></div>
-    <h2>เก่งมาก! <span class="nw">ครบ 3 ฐานแล้ว</span></h2>
-    <p><span id="celebName">น้อง ๆ</span> สุดยอด! กลับไปรวมตัวกับ<span class="nw">พี่ ๆ</span> ได้เลย</p>
-  </section>
-
-  <!-- 6. Full route -->
+  <!-- Full route -->
   <a class="btn btn-blue route-btn" id="routeBtn" target="_blank" rel="noopener">
     <svg width="26" height="26" aria-hidden="true"><use href="#i-route"/></svg>
     <span><span id="routeLabel">ดูเส้นทางรวม 1 → 2 → 3 ใน Google Maps</span><span class="vh"> (เปิดในแท็บใหม่)</span></span>
@@ -187,12 +173,6 @@
   </div>
 </dialog>
 
-<!-- Undo toast -->
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <span class="ok"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>
-  <span class="toast-text" id="toastText"></span>
-  <button type="button" class="toast-undo" id="toastUndo">ยกเลิก</button>
-</div>
 
 <script src="app.js"></script>
 </body>
